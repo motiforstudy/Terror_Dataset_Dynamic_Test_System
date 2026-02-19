@@ -17,6 +17,7 @@ async function getAllData() {
         allFifty.push(rows[i])
     }
 };
+
 getAllData()
 
 app.get("/get_data", (req, res) => {
@@ -26,6 +27,14 @@ app.get("/get_data", (req, res) => {
         } catch (error) {
             res.send("the problem is in get data in the server: ", error)
         }
+    }
+})
+
+app.post("/user_answer", async (req, res)=>{
+    try {
+        await fs.writeFile("score.json")     
+    } catch (error){
+        res.send("the problem is in post answer in the server: ", error);
     }
 })
 
